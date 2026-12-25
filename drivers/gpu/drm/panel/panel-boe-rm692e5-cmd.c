@@ -1458,7 +1458,7 @@ static int lcm_get_modes(struct drm_panel *panel, struct drm_connector *connecto
         return -ENOMEM;
     }
     drm_mode_set_name(mode);
-    mode->type = DRM_MODE_TYPE_DRIVER;
+    mode->type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
     drm_mode_probed_add(connector, mode);
 
     mode_1 = drm_mode_duplicate(connector->dev, &default_mode);
@@ -1469,7 +1469,7 @@ static int lcm_get_modes(struct drm_panel *panel, struct drm_connector *connecto
         return -ENOMEM;
     }
     drm_mode_set_name(mode_1);
-    mode_1->type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
+    mode_1->type = DRM_MODE_TYPE_DRIVER;
     drm_mode_probed_add(connector, mode_1);
 
     mode_2 = drm_mode_duplicate(connector->dev, &switch_mode_90);
