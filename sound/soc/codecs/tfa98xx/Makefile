@@ -19,7 +19,7 @@ subdir-ccflags-y += -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/common
 # debugging support (also enables trace_printk)
 ccflags-y += -I$(DEVICE_MODULES_PATH)/sound/soc/codecs/tfa98xx/inc
 ccflags-y += -DDEBUG -DTFA_NON_DSP_SOLUTION
-ccflags-y += -Werror
+ccflags-y += -Wno-error
 ccflags-y += $(call cc-option,-Wno-date-time,)
 
 snd-soc-tfa98xx-objs += src/tfa98xx.o

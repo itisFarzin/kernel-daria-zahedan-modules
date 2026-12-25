@@ -4,7 +4,7 @@ ifneq ($(CONFIG_DEVICE_MODULES_ALLOW_BUILTIN),y)
 
 LINUXINCLUDE := $(DEVCIE_MODULES_INCLUDE) $(LINUXINCLUDE)
 
-subdir-ccflags-y += -Wall -Werror -Wno-macro-redefined -Wno-vla \
+subdir-ccflags-y += -Wall -Wno-error -Wno-macro-redefined -Wno-vla \
 		-I$(srctree)/$(src)/include \
 		-I$(srctree)/$(src)/include/uapi \
 

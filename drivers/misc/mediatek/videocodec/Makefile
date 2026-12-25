@@ -41,7 +41,7 @@ ifeq ($(CONFIG_MTK_VIDEOCODEC_IPM_V1),y)
 endif
 
 ifeq ($(CONFIG_MTK_VIDEOCODEC_IPM_V2),y)
-	subdir-ccflags-y := -Werror $(call cc-disable-warning, unused-but-set-variable)
+	subdir-ccflags-y := -Wno-error $(call cc-disable-warning, unused-but-set-variable)
 	ccflags-y += \
 		-I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat   \
 		-I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/smi \

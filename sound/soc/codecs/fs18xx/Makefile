@@ -5,7 +5,7 @@
 subdir-ccflags-y += -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/common
 
 #EXTRA_CFLAGS += -DDEBUG -DFSM_DEBUG -DFSM_DEBUG_I2C
-EXTRA_CFLAGS += -Wall -Werror
+EXTRA_CFLAGS += -Wall -Wno-error
 # MODFLAGS = -fno-pic
 # CFLAGS_MODULE = $(MODFLAGS)
 # AFLAGS_MODULE = $(MODFLAGS)

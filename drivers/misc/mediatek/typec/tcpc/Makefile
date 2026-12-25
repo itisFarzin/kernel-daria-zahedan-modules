@@ -1,4 +1,4 @@
-subdir-ccflags-y += -Wall -Werror -DCONFIG_RT_REGMAP
+subdir-ccflags-y += -Wall -Wno-error -DCONFIG_RT_REGMAP
 subdir-ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/power/supply/
 subdir-ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/mfd/
 

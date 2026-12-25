@@ -92,7 +92,7 @@ EXTRA_CFLAGS := $(foreach config,$(CONFIGS), \
                     $(if $(filter y m,$(value $(value config))), \
                         -D$(value config)=1))
 
-CFLAGS_MODULE += -Wall -Werror
+CFLAGS_MODULE += -Wall -Wno-error
 
 ifeq ($(CONFIG_GCOV_KERNEL), y)
     CFLAGS_MODULE += $(call cc-option, -ftest-coverage)

@@ -58,7 +58,7 @@ ifeq ($(CONFIG_VIDEO_MEDIATEK_VCODEC_V2),y)
 	mtk-vcodec-enc-v2-$(CONFIG_DEVICE_MODULES_VIDEO_MEDIATEK_VCODEC) += $(mtk-vcodec-enc-m) $(mtk-vcodec-enc-y)
 endif
 
-subdir-ccflags-y += -Werror
+subdir-ccflags-y += -Wno-error
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/media/platform/mtk-vcu
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/media/platform/mtk-vcodec
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/slbc

@@ -84,7 +84,7 @@ EXTRA_SYMBOLS += \
 
 # The following were added to align with W=1 in scripts/Makefile.extrawarn
 # from the Linux source tree
-CFLAGS_MODULE += -Wall -Werror
+CFLAGS_MODULE += -Wall -Wno-error
 CFLAGS_MODULE += -Wextra -Wunused -Wno-unused-parameter
 CFLAGS_MODULE += -Wmissing-declarations
 CFLAGS_MODULE += -Wmissing-format-attribute

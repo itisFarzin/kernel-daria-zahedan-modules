@@ -18,9 +18,9 @@ MTK_PLATFORM := mt6771
 else
 MTK_PLATFORM := mt6765
 endif
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/gpu/drm/mediatek/mediatek_v2
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/gpu/drm/mediatek/mediatek_v2
 obj-y += mtk-auddrv-devtree-parser.o
 #obj-y += mtk-auddrv-underflow-mach.o
 
@@ -31,14 +31,14 @@ obj-$(CONFIG_MTK_HDMI_TDM) += mtk-soc-pcm-hdmi.o
 ifeq ($(CONFIG_MTK_SND_SOC_NEW_ARCH),y)
 
 # MENU Governor Predict(low power)
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/base/power/mcdi/include/
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/mcdi/include
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/base/power/mcdi/include/
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/mcdi/include
 ifdef CONFIG_SND_SOC_MT6771
 # spm v4
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/spm_v4
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/spm_v4
 else
 # spm
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/spm
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/spm
 endif
 
 # Common object

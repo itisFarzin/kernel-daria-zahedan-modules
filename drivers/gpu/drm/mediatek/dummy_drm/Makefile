@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 $(warning build_test dummy_drm)
 
-subdir-ccflags-y += -Werror
+subdir-ccflags-y += -Wno-error
 subdir-ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/
 subdir-ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat/
 

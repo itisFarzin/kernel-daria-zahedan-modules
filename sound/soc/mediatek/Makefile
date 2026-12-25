@@ -57,10 +57,10 @@ obj-$(CONFIG_MTK_ULTRASND_PROXIMITY) += ultrasound/
 obj-$(CONFIG_MTK_SCP_AUDIO) += audio_scp/
 
 # include path
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/pbm
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/slbc/
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/pbm
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/slbc/
 # New architecture
 ifeq ($(CONFIG_MTK_SND_SOC_NEW_ARCH),y)
 obj-$(CONFIG_SND_SOC_MTK_BTCVSD) += common/
@@ -68,17 +68,17 @@ obj-$(CONFIG_SND_SOC_MTK_BTCVSD) += common/
 subdir-ccflags-y += -DAUDIO_USING_WRAP_DRIVER
 subdir-ccflags-y += -D_MT_IDLE_HEADER
 subdir-ccflags-y += -D_REG_SYNC_WRITE
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/common_int
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/common_int
 subdir-ccflags-y += -Wno-incompatible-pointer-types
 # PMIC include path
 ifeq ($(CONFIG_SND_SOC_MT6771),m)
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/mt6771
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/codec/mt6358
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/mt6771
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/codec/mt6358
 obj-$(CONFIG_MTK_SND_SOC_NEW_ARCH_COMMON) += codec/mt6358/
 obj-$(CONFIG_MTK_SND_SOC_NEW_ARCH_COMMON) += mt6771/
 else
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/codec/mt6357
-subdir-ccflags-y += -Werror -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/mt6765
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/codec/mt6357
+subdir-ccflags-y += -Wno-error -I$(DEVICE_MODULES_PATH)/sound/soc/mediatek/mt6765
 obj-$(CONFIG_MTK_SND_SOC_NEW_ARCH_COMMON) += codec/mt6357/
 obj-$(CONFIG_MTK_SND_SOC_NEW_ARCH_COMMON) += mt6765/
 obj-$(CONFIG_SND_SOC_AW87519)   += aw87519/

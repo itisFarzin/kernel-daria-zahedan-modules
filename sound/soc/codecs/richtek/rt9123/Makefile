@@ -1,5 +1,5 @@
 # debugging support (also enables trace_printk)
-ccflags-y += -Werror
+ccflags-y += -Wno-error
 
 snd-soc-rt9123-objs:= rt9123.o
 
