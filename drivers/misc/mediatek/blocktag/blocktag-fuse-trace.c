@@ -182,7 +182,7 @@ static struct btag_fuse_req_stat stat[FUSE_MAXOP];
 static u64 total_req_cnt;
 static struct pid_fuse_stat_entry *pid_fuse_stats;
 static unsigned short fuse_req_max_cnt;
-static unsigned short fuse_req_max_cnt_pid;
+static int fuse_req_max_cnt_pid;
 #if IS_ENABLED(CONFIG_CGROUP_SCHED)
 static u64 total_top_cnt, prev_total_top_cnt;
 static u64 total_top_unlink_cnt, prev_total_top_unlink_cnt;
@@ -252,11 +252,13 @@ static void btag_fuse_queue_request_and_unlock(void *data,
 			total_unlink_cnt++;
 #endif
 
-		pid_fuse_stats[current->pid].req_cnt++;
-		pid_fuse_stats[current->pid].tgid = current->tgid;
-		if (pid_fuse_stats[current->pid].req_cnt > fuse_req_max_cnt) {
-			fuse_req_max_cnt = pid_fuse_stats[current->pid].req_cnt;
-			fuse_req_max_cnt_pid = current->pid;
+		if (pid_fuse_stats && current->pid < TEMP_PID_CNT) {
+			pid_fuse_stats[current->pid].req_cnt++;
+			pid_fuse_stats[current->pid].tgid = current->tgid;
+			if (pid_fuse_stats[current->pid].req_cnt > fuse_req_max_cnt) {
+				fuse_req_max_cnt = pid_fuse_stats[current->pid].req_cnt;
+				fuse_req_max_cnt_pid = current->pid;
+			}
 		}
 
 		spin_unlock_irqrestore(&stat_lock, flags);
@@ -708,8 +710,11 @@ void mtk_btag_eara_get_fuse_data(struct eara_iostat *data)
 #endif
 
 	data->hot_pid = fuse_req_max_cnt_pid;
-	data->hot_tgid = pid_fuse_stats[fuse_req_max_cnt_pid].tgid;
-	memset(pid_fuse_stats, 0, sizeof(struct pid_fuse_stat_entry)*TEMP_PID_CNT);
+	if (pid_fuse_stats && fuse_req_max_cnt_pid >= 0 &&
+	    fuse_req_max_cnt_pid < TEMP_PID_CNT)
+		data->hot_tgid = pid_fuse_stats[fuse_req_max_cnt_pid].tgid;
+	if (pid_fuse_stats)
+		memset(pid_fuse_stats, 0, sizeof(struct pid_fuse_stat_entry)*TEMP_PID_CNT);
 	fuse_req_max_cnt = 0;
 	fuse_req_max_cnt_pid = 0;
 
