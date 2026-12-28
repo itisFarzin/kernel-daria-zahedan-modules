@@ -110,6 +110,10 @@ ifneq ($(wildcard $(srctree)/$(src)/gpufreq_early_init.c),)
 obj-$(CONFIG_MTK_GPU_MT6877_SUPPORT) += mtk_gpufreq_early_init.o
 endif
 
+ifneq ($(wildcard $(srctree)/$(src)/gpufreq_panfrost_regulator.c),)
+obj-$(CONFIG_MTK_GPU_MT6877_SUPPORT) += gpufreq_panfrost_regulator.o
+endif
+
 ifneq ($(wildcard $(srctree)/$(src)/gpufreq_mt6761.c),)
 ifneq ($(wildcard $(srctree)/$(src)/gpufreq_history_mt6761.c),)
 obj-$(CONFIG_MTK_GPU_MT6761_SUPPORT) += mtk_gpufreq_mt6761.o

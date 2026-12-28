@@ -396,7 +396,7 @@
 				<&level_vpu_core0 &level_vpu_core1>,
 				<&level_mtk_mdla0 &level_edma0>,
 				<&level_mali0 &level_mali1>,
-				<&level_mali2 &level_mali3 &level_mali4>,
+				<&level_mali2>,
 				<&level_i2c0>,
 				<&level_btif_tx &level_btif_rx &level_bt>,
 				<&level_cam1 &level_cam2>,
@@ -458,14 +458,6 @@
 			level_mali2: level_mali2 {
 				target = <&mali>;
 				value = <0 2 0 0>;
-			};
-			level_mali3: level_mali3 {
-				target = <&mali>;
-				value = <0 3 0 0>;
-			};
-			level_mali4: level_mali4 {
-				target = <&mali>;
-				value = <0 4 0 0>;
 			};
 			level_i2c0: level_i2c0 {
 				target = <&i2c0>;
@@ -5556,22 +5548,27 @@
 			"cpccfg_reg";
 	};
 
-	mali: mali@13000000 {
-		compatible = "mediatek,mali", "arm,mali-valhall";
+	/* Panfrost DRM driver view of the MT6877 Mali-G68 GPU.
+	 * Replaces the vendor kbase mali@13000000 node; the label "mali" is
+	 * kept for existing DVFS level phandle references.
+	 * mali-supply is provided by gpufreq's power bridge (no voltage changes).
+	 */
+	mali: gpu@13000000 {
+		compatible = "mediatek,mt6877-mali", "arm,mali-valhall-jm";
 		reg = <0 0x13000000 0 0x4000>;
-		physical-memory-group-manager = <&mgm>;
 		interrupts =
-			<GIC_SPI 453 IRQ_TYPE_LEVEL_HIGH 0>,
-			<GIC_SPI 454 IRQ_TYPE_LEVEL_HIGH 0>,
 			<GIC_SPI 455 IRQ_TYPE_LEVEL_HIGH 0>,
-			<GIC_SPI 456 IRQ_TYPE_LEVEL_HIGH 0>,
-			<GIC_SPI 457 IRQ_TYPE_LEVEL_HIGH 0>;
-		interrupt-names =
-			"GPU",
-			"MMU",
-			"JOB",
-			"EVENT",
-			"PWR";
+			<GIC_SPI 454 IRQ_TYPE_LEVEL_HIGH 0>,
+			<GIC_SPI 453 IRQ_TYPE_LEVEL_HIGH 0>;
+		interrupt-names = "job", "mmu", "gpu";
+		clocks = <&topckgen_clk CLK_TOP_MFG_INTERNAL2_SEL>;
+		clock-names = "mali";
+		mali-supply = <&gpu_panfrost_reg>;
+		status = "okay";
+	};
+
+	gpu_panfrost_reg: gpu-panfrost-regulator {
+		compatible = "mediatek,mt6877-panfrost-regulator";
 	};
 
 	gpu_pll_ctrl_clk: syscon@13fa0000 {
